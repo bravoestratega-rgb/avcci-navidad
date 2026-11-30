@@ -78,10 +78,10 @@ function renderizarCartas(cartas) {
                 </div>
                 <div class="carta-actions">
                     <a href="${wspUrl}" target="_blank" rel="noopener" class="btn-donar">
-                        🎁 Donar
+                        🎁 Quiero ser Papá Noel
                     </a>
                     <button type="button" class="btn-transcripcion" data-accion="leer-transcripcion">
-                        📄 Leer carta
+                        📄 Leer carta transcrita
                     </button>
                 </div>
             </div>
