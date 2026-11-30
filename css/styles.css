@@ -573,3 +573,55 @@ body {
         padding: 1.2rem 2.5rem;
     }
 }
+
+/* ==========================================================================
+   8. VISOR DIRECTO DE IMAGEN AMPLIADA (LIGHTBOX)
+   ========================================================================== */
+.lightbox-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(6, 16, 33, 0.94);
+    z-index: 200;
+    display: none;
+    flex-direction: column;
+}
+
+.lightbox-overlay.active {
+    display: flex;
+}
+
+.btn-cerrar-lightbox {
+    position: fixed;
+    top: 16px;
+    right: 20px;
+    background: #ffffff;
+    color: #071327;
+    border: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    font-size: 1.8rem;
+    font-weight: bold;
+    line-height: 1;
+    cursor: pointer;
+    z-index: 210;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+.lightbox-scroll {
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 2rem 1rem;
+}
+
+.lightbox-scroll img {
+    width: 95%;
+    max-width: 1000px; /* Se abre grande directamente */
+    height: auto;
+    border-radius: 8px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+}

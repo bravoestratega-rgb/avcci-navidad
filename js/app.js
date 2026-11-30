@@ -1,29 +1,27 @@
 // ==========================================================================
 // CONFIGURACIÓN DE WHATSAPP AVCCI
 // ==========================================================================
-const TELEFONO_WHATSAPP = '59170000000'; // <-- REEMPLAZA CON EL NÚMERO REAL DE AVCCI
+const TELEFONO_WHATSAPP = '59170000000'; // <-- PON AQUÍ EL NÚMERO REAL DE AVCCI
 
-// Convierte cualquier link normal de Google Drive en una URL directa de imagen
 function convertirLinkDriveAImagen(urlDrive) {
     if (!urlDrive) return '';
-    // Extrae el ID entre /d/ y /view o id=...
     const match = urlDrive.match(/\/d\/([a-zA-Z0-9_-]+)/) || urlDrive.match(/id=([a-zA-Z0-9_-]+)/);
     if (match && match[1]) {
-        // Endpoint de thumbnail de alta resolución de Google Drive (evita bloqueos CORS)
-        return `https://drive.google.com/thumbnail?id=${match[1]}&sz=w1200`;
+        return `https://drive.google.com/thumbnail?id=${match[1]}&sz=w1600`;
     }
     return urlDrive;
 }
 
-// Genera el enlace de WhatsApp con el ID y Nombre del niño
 function crearEnlaceWhatsApp(idCarta, nombre) {
-    const mensaje = `¡Hola AVCCI! 🎄 Quiero ser Papá Noel por un día de la carta *#${idCarta}* de *${nombre}*. ¿Me indican cómo coordinar el regalo?`;
+    const mensaje = `¡Hola AVCCI! 🎄 Quiero ser Papá Noel por un día y apadrinar la carta *#${idCarta}* de *${nombre}*. ¿Me indican cómo coordinar el regalo?`;
     return `https://wa.me/${TELEFONO_WHATSAPP}?text=${encodeURIComponent(mensaje)}`;
 }
 
 // Referencias del DOM
 const gridCartas = document.getElementById('grid-cartas');
 const loader = document.getElementById('loader');
+
+// Modal de Transcripción
 const modal = document.getElementById('modal-carta');
 const btnCerrarModal = document.getElementById('cerrar-modal');
 const modalImg = document.getElementById('modal-img');
@@ -32,7 +30,11 @@ const modalTitulo = document.getElementById('modal-titulo');
 const modalTexto = document.getElementById('modal-texto');
 const modalWhatsapp = document.getElementById('modal-whatsapp');
 
-// Cargar cartas desde nuestro backend (/api/cartas)
+// Visor Directo de Imagen (Lightbox)
+const lightbox = document.getElementById('lightbox-img');
+const lightboxFoto = document.getElementById('lightbox-foto');
+const btnCerrarLightbox = document.getElementById('cerrar-lightbox');
+
 async function cargarCartas() {
     try {
         const respuesta = await fetch('/api/cartas');
@@ -53,7 +55,6 @@ async function cargarCartas() {
     }
 }
 
-// Dibuja cada tarjeta en el HTML
 function renderizarCartas(cartas) {
     gridCartas.innerHTML = '';
 
@@ -66,7 +67,7 @@ function renderizarCartas(cartas) {
         card.className = 'carta-card';
 
         card.innerHTML = `
-            <div class="carta-img-container" data-accion="abrir-modal">
+            <div class="carta-img-container" data-accion="agrandar-imagen">
                 <img src="${imgUrl}" alt="Carta de ${carta.nombre}" loading="lazy">
                 <span class="zoom-badge">🔍 Agrandar</span>
             </div>
@@ -77,26 +78,44 @@ function renderizarCartas(cartas) {
                 </div>
                 <div class="carta-actions">
                     <a href="${wspUrl}" target="_blank" rel="noopener" class="btn-donar">
-                        🎁 Quiero ser Papa Noél de esta carta
+                        🎁 Donar
                     </a>
-                    <button type="button" class="btn-transcripcion" data-accion="abrir-modal">
+                    <button type="button" class="btn-transcripcion" data-accion="leer-transcripcion">
                         📄 Leer carta
                     </button>
                 </div>
             </div>
         `;
 
-        // Al hacer clic en la imagen o en "Leer carta", abrimos el modal
-        const triggers = card.querySelectorAll('[data-accion="abrir-modal"]');
-        triggers.forEach(el => {
-            el.addEventListener('click', () => abrirModal(carta, imgUrl, wspUrl, edadTexto));
+        // Acción 1: Clic en la imagen -> Abre directo en grande
+        card.querySelector('[data-accion="agrandar-imagen"]').addEventListener('click', () => {
+            abrirLightbox(imgUrl);
+        });
+
+        // Acción 2: Clic en "Leer carta" -> Abre la transcripción
+        card.querySelector('[data-accion="leer-transcripcion"]').addEventListener('click', () => {
+            abrirModal(carta, imgUrl, wspUrl, edadTexto);
         });
 
         gridCartas.appendChild(card);
     });
 }
 
-// Funciones del Modal
+// Funciones del Visor Directo (Lightbox)
+function abrirLightbox(imgUrl) {
+    lightboxFoto.src = imgUrl;
+    lightbox.classList.add('active');
+    lightbox.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+}
+
+function cerrarLightbox() {
+    lightbox.classList.remove('active');
+    lightbox.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+}
+
+// Funciones del Modal de Transcripción
 function abrirModal(carta, imgUrl, wspUrl, edadTexto) {
     modalImg.src = imgUrl;
     modalImg.classList.remove('zoomed');
@@ -107,7 +126,7 @@ function abrirModal(carta, imgUrl, wspUrl, edadTexto) {
 
     modal.classList.add('active');
     modal.setAttribute('aria-hidden', 'false');
-    document.body.style.overflow = 'hidden'; // Evita scroll de fondo
+    document.body.style.overflow = 'hidden';
 }
 
 function cerrarModal() {
@@ -116,17 +135,28 @@ function cerrarModal() {
     document.body.style.overflow = '';
 }
 
-// Eventos para cerrar modal y hacer zoom en la imagen
+// Eventos de cierre
+btnCerrarLightbox.addEventListener('click', cerrarLightbox);
+lightbox.addEventListener('click', (e) => {
+    if (e.target === lightbox || e.target.classList.contains('lightbox-scroll')) {
+        cerrarLightbox();
+    }
+});
+
 btnCerrarModal.addEventListener('click', cerrarModal);
 modal.addEventListener('click', (e) => {
     if (e.target === modal) cerrarModal();
 });
+
 document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && modal.classList.contains('active')) cerrarModal();
+    if (e.key === 'Escape') {
+        if (lightbox.classList.contains('active')) cerrarLightbox();
+        if (modal.classList.contains('active')) cerrarModal();
+    }
 });
+
 modalImg.addEventListener('click', () => {
     modalImg.classList.toggle('zoomed');
 });
 
-// Iniciar
 cargarCartas();
