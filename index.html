@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Evita que Google indexe las cartas de los niños por privacidad -->
+    <meta name="robots" content="noindex, nofollow">
+    <title>Sé Papá Noel por un día - AVCCI</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="snow-overlay"></div>
+    <div class="garland-top"></div>
+
+    <header class="site-header">
+        <div class="container header-flex">
+            <a href="#" class="logo">
+                <img src="img/logo-avcci.png" alt="Asociación AVCCI">
+            </a>
+            <div class="social-icons">
+                <a href="#" aria-label="Facebook"><img src="img/fb.svg" alt=""></a>
+                <a href="#" aria-label="Instagram"><img src="img/ig.svg" alt=""></a>
+                <a href="#" aria-label="TikTok"><img src="img/tk.svg" alt=""></a>
+            </div>
+        </div>
+    </header>
+
+    <main class="hero">
+        <div class="container hero-grid">
+            <div class="hero-content">
+                <h1>Sé Papá Noel <span>por un día</span></h1>
+                <p class="highlight">Niños y adolescentes que luchan contra el cáncer ya escribieron sus cartas de Navidad.</p>
+                <p>Agradecemos a todos los padrinos pero todavía faltan cartas por cumplir. Entra, lee sus historias y elige el regalo que tú vas a entregar en persona o por envío. El proceso toma menos de 2 minutos.</p>
+                
+                <!-- Botón CTA apunta a la sección de cartas -->
+                <a href="#seccion-cartas" class="btn-cta" id="btn-ver-deseos">
+                    Ver los deseos de los niños
+                    <img src="img/icon-carta.svg" alt="" class="btn-icon">
+                </a>
+            </div>
+
+            <div class="hero-image">
+                <img src="img/ilustracion-nino.png" alt="Niño boliviano escribiendo carta a Santa" class="main-illustration">
+            </div>
+        </div>
+        <div class="forest-bottom"></div>
+    </main>
+
+    <!-- NUEVA SECCIÓN: CATÁLOGO DE CARTAS -->
+    <section id="seccion-cartas" class="cartas-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Elige una carta y cumple un deseo</h2>
+                <p>Haz clic en cualquier carta para agrandarla y leerla con detalle, o pulsa <strong>"Leer transcripción"</strong>.</p>
+            </div>
+
+            <!-- Estado de carga -->
+            <div id="loader" class="loader">Cargando cartas de los niños... 🎄</div>
+
+            <!-- Grid donde JS inyectará las tarjetas -->
+            <div id="grid-cartas" class="cartas-grid"></div>
+        </div>
+    </section>
+
+    <!-- MODAL PARA AGRANDAR CARTA Y LEER TRANSCRIPCIÓN -->
+    <div id="modal-carta" class="modal-overlay" aria-hidden="true">
+        <div class="modal-content">
+            <button id="cerrar-modal" class="btn-cerrar" aria-label="Cerrar">&times;</button>
+            
+            <div class="modal-grid">
+                <!-- Imagen ampliable -->
+                <div class="modal-img-wrapper">
+                    <img id="modal-img" src="" alt="Carta ampliada">
+                    <span class="zoom-hint">🔍 Toca o haz clic en la imagen para hacer zoom</span>
+                </div>
+
+                <!-- Datos, Transcripción y Botón WhatsApp -->
+                <div class="modal-info">
+                    <span id="modal-badge" class="badge-id">Carta #</span>
+                    <h3 id="modal-titulo">Nombre del Niño</h3>
+                    
+                    <div class="transcripcion-box">
+                        <h4>Transcripción de la carta:</h4>
+                        <p id="modal-texto"></p>
+                    </div>
+
+                    <a id="modal-whatsapp" href="#" target="_blank" rel="noopener" class="btn-donar btn-modal-wsp">
+                        🎁 Apadrinar por WhatsApp
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
