@@ -17,7 +17,7 @@ function convertirLinkDriveAImagen(urlDrive) {
 
 // Genera el enlace de WhatsApp con el ID y Nombre del niño
 function crearEnlaceWhatsApp(idCarta, nombre) {
-    const mensaje = `¡Hola AVCCI! 🎄 Quiero ser Papá Noel por un día y apadrinar la carta *#${idCarta}* de *${nombre}*. ¿Me indican cómo coordinar el regalo?`;
+    const mensaje = `¡Hola AVCCI! 🎄 Quiero ser Papá Noel por un día de la carta *#${idCarta}* de *${nombre}*. ¿Me indican cómo coordinar el regalo?`;
     return `https://wa.me/${TELEFONO_WHATSAPP}?text=${encodeURIComponent(mensaje)}`;
 }
 
@@ -77,7 +77,7 @@ function renderizarCartas(cartas) {
                 </div>
                 <div class="carta-actions">
                     <a href="${wspUrl}" target="_blank" rel="noopener" class="btn-donar">
-                        🎁 Donar
+                        🎁 Quiero ser Papa Noél de esta carta
                     </a>
                     <button type="button" class="btn-transcripcion" data-accion="abrir-modal">
                         📄 Leer carta
