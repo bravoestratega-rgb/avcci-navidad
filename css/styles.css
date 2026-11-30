@@ -268,17 +268,19 @@ body {
 .carta-img-container {
     position: relative;
     width: 100%;
-    height: 320px;
+    height: auto;
     background-color: #f1f5f9;
     cursor: zoom-in;
     overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .carta-img-container img {
     width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: top;
+    height: auto;
+    display: block;
     transition: transform 0.3s ease;
 }
 
