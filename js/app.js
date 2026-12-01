@@ -1,7 +1,7 @@
 // ==========================================================================
 // CONFIGURACIÓN DE WHATSAPP AVCCI
 // ==========================================================================
-const TELEFONO_WHATSAPP = '59170000000'; // <-- PON AQUÍ EL NÚMERO REAL DE AVCCI
+const TELEFONO_WHATSAPP = '+591 72145015'; // <-- PON AQUÍ EL NÚMERO REAL DE AVCCI
 
 function convertirLinkDriveAImagen(urlDrive) {
     if (!urlDrive) return '';
