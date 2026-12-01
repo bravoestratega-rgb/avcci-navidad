@@ -30,7 +30,7 @@ export default async function handler(req, res) {
                     edad: f.Edad || '',
                     enlaceDrive: f.Enlace_Carta || '',
                     transcripcion: f.Transcripcion_Carta || 'Transcripción no disponible. Revisa la imagen de la carta.',
-                    regalos: f.Regalo_Individual || '' // Si tienes un lookup de regalos en Ninos_Cartas
+                    regalos: f.Regalo || [] // Si tienes un lookup de regalos en Ninos_Cartas
                 };
             });
 
