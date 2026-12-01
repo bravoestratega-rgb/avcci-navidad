@@ -644,6 +644,17 @@ body {
     object-fit: contain;
     filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.35));
 }
+.logo-group .logo {
+    height: 65px;
+    width: auto;
+    object-fit: contain;
+}
+
+@media (max-width: 600px) {
+    .logo-group .logo {
+        height: 45px;
+    }
+}
 
 @media (max-width: 600px) {
     .logo-group {
