@@ -27,6 +27,7 @@ const btnCerrarModal = document.getElementById('cerrar-modal');
 const modalImg = document.getElementById('modal-img');
 const modalBadge = document.getElementById('modal-badge');
 const modalTitulo = document.getElementById('modal-titulo');
+const modalListaRegalos = document.getElementById('modal-lista-regalos');
 const modalTexto = document.getElementById('modal-texto');
 const modalWhatsapp = document.getElementById('modal-whatsapp');
 
@@ -121,6 +122,15 @@ function abrirModal(carta, imgUrl, wspUrl, edadTexto) {
     modalImg.classList.remove('zoomed');
     modalBadge.textContent = `Carta ID #${carta.id}`;
     modalTitulo.textContent = `${carta.nombre}${edadTexto}`;
+    if (modalListaRegalos) {
+    const lista = Array.isArray(carta.regalos)
+        ? carta.regalos
+        : (carta.regalos ? String(carta.regalos).split(',') : []);
+
+    modalListaRegalos.innerHTML = lista.length > 0
+        ? lista.map(regalo => `<li>🎁 ${String(regalo).trim()}</li>`).join('')
+        : '<li>Revisa los deseos directamente en la imagen de la carta.</li>';
+}
     modalTexto.textContent = carta.transcripcion;
     modalWhatsapp.href = wspUrl;
 
