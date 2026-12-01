@@ -130,7 +130,7 @@ function abrirModal(carta, imgUrl, wspUrl, edadTexto) {
     modalListaRegalos.innerHTML = lista.length > 0
         ? lista.map(regalo => `<li>🎁 ${String(regalo).trim()}</li>`).join('')
         : '<li>Revisa los deseos directamente en la imagen de la carta.</li>';
-}
+};
     modalTexto.textContent = carta.transcripcion;
     modalWhatsapp.href = wspUrl;
 

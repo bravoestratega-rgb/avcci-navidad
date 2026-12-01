@@ -23,14 +23,14 @@ export default async function handler(req, res) {
                 const f = record.fields;
                 // Solo tomamos el primer nombre por privacidad
                 const primerNombre = f.Nombre ? f.Nombre.trim().split(' ')[0] : 'Niño/a';
-                
+                const llaveRegalos = Object.keys(f).find(key => key.startsWith('Regalo (from')) || 'Regalo';
                 return {
                     id: f.ID_Carta || record.id,
                     nombre: primerNombre,
                     edad: f.Edad || '',
                     enlaceDrive: f.Enlace_Carta || '',
                     transcripcion: f.Transcripcion_Carta || 'Transcripción no disponible. Revisa la imagen de la carta.',
-                    regalos: f['Regalo (from Regalos)'] || []// Si tienes un lookup de regalos en Ninos_Cartas
+                    regalos: f[llaveRegalos] || []// Si tienes un lookup de regalos en Ninos_Cartas
                 };
             });
 
