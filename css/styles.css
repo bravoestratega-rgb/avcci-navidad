@@ -652,7 +652,7 @@ body {
 
 @media (max-width: 600px) {
     .logo-group .logo {
-        height: 45px;
+        height: 100px;
     }
 }
 
