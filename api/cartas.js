@@ -5,7 +5,8 @@ export default async function handler(req, res) {
 
     try {
         // Traemos los registros de Ninos_Cartas
-        const url = `https://api.airtable.com/v0/${BASE_ID}/${encodeURIComponent(TABLE_NAME)}?sort%5B0%5D%5Bfield%5D=ID_Carta&sort%5B0%5D%5Bdirection%5D=asc`;
+        const formula = encodeURIComponent("{Carta_Disponible} = 'Si'");
+        const url = `https://api.airtable.com/v0/${BASE_ID}/${encodeURIComponent(TABLE_NAME)}?sort%5B0%5D%5Bfield%5D=ID_Carta&sort%5B0%5D%5Bdirection%5D=asc&filterByFormula=${formula}`;
         
         const response = await fetch(url, {
             headers: {
