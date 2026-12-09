@@ -82,6 +82,7 @@ async function cargarCartas() {
                     <div class="ideas-regalos" style="margin-bottom: 1.5rem;">
                         <ul>
                             <li>♟️ Juegos de Mesa</li>
+                            <li>🎧 Audifonos, parlantes</li>
                             <li>📝 Cuadernos modernos, kit de útiles escolares, libros</li>
                             <li>🎒 Mochilas, cangureras o bolsos deportivos</li>
                             <li>🧴 Sets de cuidado personal, toallas, pantuflas</li>
