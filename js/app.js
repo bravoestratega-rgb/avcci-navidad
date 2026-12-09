@@ -81,9 +81,10 @@ async function cargarCartas() {
                 <article class="cierre-card">
                     <div class="ideas-regalos" style="margin-bottom: 1.5rem;">
                         <ul>
-                            <li>🎧 Audífonos o parlantes portátiles</li>
+                            <li>♟️ Juegos de Mesa</li>
+                            <li>📝 Cuadernos modernos, kit de útiles escolares, libros</li>
                             <li>🎒 Mochilas, cangureras o bolsos deportivos</li>
-                            <li>🧴 Sets de cuidado personal o perfumes unisex</li>
+                            <li>🧴 Sets de cuidado personal, toallas, pantuflas</li>
                             <li>🥤 Termos, botellas deportivas o tazas térmicas</li>
                             <li>🧢 Gorras, billeteras o accesorios</li>
                         </ul>
