@@ -62,7 +62,8 @@ async function cargarCartas() {
                     <p class="highlight">¿Nos ayudas a completar esta última meta?</p>
                     
                     <a href="${wspJovenesUrl}" target="_blank" rel="noopener" class="btn-cta" style="background-color: #16a34a; box-shadow: 0 8px 24px rgba(22, 163, 74, 0.45);">
-                        💬 Quiero ser Papá Noel para los jóvenes y adolescentes (+14)
+                        💬 Quiero ser Papá Noel 
+                           para los jóvenes y adolescentes
                     </a>
                     <p style="margin-top: 1rem; font-size: 0.95rem;">
                         <a href="#seccion-cartas" style="color: var(--gold); text-decoration: underline;">Ver ideas de regalos neutrales ↓</a>
