@@ -58,11 +58,11 @@ async function cargarCartas() {
                 heroContent.innerHTML = `
                     <h1>¡Meta <span>cumplida!</span></h1>
                     <p class="highlight">Gracias a tu solidaridad, todas las cartitas de nuestros niños ya tienen su Papá Noel. ❤️🎄</p>
-                    <p>Ahora queremos que ningún adolescente se quede sin celebrar. Nos faltan reunir <strong>72 regalos neutrales</strong> (aptos para chicos y chicas mayores de 14 años) hasta el <strong>10 de diciembre</strong>.</p>
+                    <p>Ahora queremos que ningún adolescente se quede sin celebrar. Nos faltan reunir <strong>72 regalos</strong> (aptos para chicos y chicas mayores de 14 años) hasta el <strong>10 de diciembre</strong>.</p>
                     <p class="highlight">¿Nos ayudas a completar esta última meta?</p>
                     
                     <a href="${wspJovenesUrl}" target="_blank" rel="noopener" class="btn-cta" style="background-color: #16a34a; box-shadow: 0 8px 24px rgba(22, 163, 74, 0.45);">
-                        💬 Donar regalo para jóvenes (+14)
+                        💬 Quiero ser Papá Noel para los jóvenes y adolescentes (+14)
                     </a>
                     <p style="margin-top: 1rem; font-size: 0.95rem;">
                         <a href="#seccion-cartas" style="color: var(--gold); text-decoration: underline;">Ver ideas de regalos neutrales ↓</a>
@@ -74,7 +74,7 @@ async function cargarCartas() {
             const tituloSeccion = document.querySelector('#seccion-cartas .section-header h2');
             const subtituloSeccion = document.querySelector('#seccion-cartas .section-header p');
             if (tituloSeccion) tituloSeccion.textContent = '¿Qué puedes regalar a nuestros jóvenes (+14 años)?';
-            if (subtituloSeccion) subtituloSeccion.textContent = 'Como no escribieron cartitas individuales, buscamos obsequios neutrales útiles para chicos y chicas:';
+            if (subtituloSeccion) subtituloSeccion.textContent = 'Ellos no escribieron cartitas individuales, buscamos obsequios neutrales útiles para chicos y chicas:';
 
             gridCartas.innerHTML = `
                 <article class="cierre-card">
@@ -88,7 +88,7 @@ async function cargarCartas() {
                         </ul>
                     </div>
                     <a href="${wspJovenesUrl}" target="_blank" rel="noopener" class="btn-donar btn-francine">
-                        💬 Coordinar entrega por WhatsApp con Francine
+                        💬 Coordinar entrega por WhatsApp
                     </a>
                 </article>
             `;
