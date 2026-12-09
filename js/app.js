@@ -2,6 +2,7 @@
 // CONFIGURACIÓN DE WHATSAPP AVCCI
 // ==========================================================================
 const TELEFONO_WHATSAPP = '59172145015'; // <-- PON AQUÍ EL NÚMERO REAL DE AVCCI
+const TELEFONO_FRANCINE = '59172145015'
 
 function convertirLinkDriveAImagen(urlDrive) {
     if (!urlDrive) return '';
@@ -10,6 +11,10 @@ function convertirLinkDriveAImagen(urlDrive) {
         return `https://drive.google.com/thumbnail?id=${match[1]}&sz=w1600`;
     }
     return urlDrive;
+}
+function crearEnlaceWhatsAppJovenes() {
+    const mensaje = '¡Hola Francine! 🎄 Vi en la web de AVCCI que ya se cumplieron todas las cartitas de los niños y me gustaría sumarme donando un regalo neutral para uno de los 72 adolescentes y jóvenes (+14 años). ¿Me indicas cómo coordinamos la entrega?';
+    return `https://wa.me/${TELEFONO_FRANCINE}?text=${encodeURIComponent(mensaje)}`;
 }
 
 function crearEnlaceWhatsApp(idCarta, nombre) {
@@ -44,8 +49,49 @@ async function cargarCartas() {
         const cartas = await respuesta.json();
         loader.style.display = 'none';
 
-        if (cartas.length === 0) {
-            gridCartas.innerHTML = '<p style="text-align:center; grid-column: 1/-1;">¡Gracias! Todas las cartas disponibles ya tienen padrino. ❤️🎄</p>';
+       if (cartas.length === 0) {
+            const wspJovenesUrl = crearEnlaceWhatsAppJovenes();
+
+            // 1. Reemplazamos el contenido del Hero (la primera pantalla que ven)
+            const heroContent = document.querySelector('.hero-content');
+            if (heroContent) {
+                heroContent.innerHTML = `
+                    <h1>¡Meta <span>cumplida!</span></h1>
+                    <p class="highlight">Gracias a tu solidaridad, todas las cartitas de nuestros niños ya tienen su Papá Noel. ❤️🎄</p>
+                    <p>Ahora queremos que ningún adolescente se quede sin celebrar. Nos faltan reunir <strong>72 regalos neutrales</strong> (aptos para chicos y chicas mayores de 14 años) hasta el <strong>10 de diciembre</strong>.</p>
+                    <p class="highlight">¿Nos ayudas a completar esta última meta?</p>
+                    
+                    <a href="${wspJovenesUrl}" target="_blank" rel="noopener" class="btn-cta" style="background-color: #16a34a; box-shadow: 0 8px 24px rgba(22, 163, 74, 0.45);">
+                        💬 Donar regalo para jóvenes (+14)
+                    </a>
+                    <p style="margin-top: 1rem; font-size: 0.95rem;">
+                        <a href="#seccion-cartas" style="color: var(--gold); text-decoration: underline;">Ver ideas de regalos neutrales ↓</a>
+                    </p>
+                `;
+            }
+
+            // 2. Actualizamos la sección de abajo solo como guía de ideas
+            const tituloSeccion = document.querySelector('#seccion-cartas .section-header h2');
+            const subtituloSeccion = document.querySelector('#seccion-cartas .section-header p');
+            if (tituloSeccion) tituloSeccion.textContent = '¿Qué puedes regalar a nuestros jóvenes (+14 años)?';
+            if (subtituloSeccion) subtituloSeccion.textContent = 'Como no escribieron cartitas individuales, buscamos obsequios neutrales útiles para chicos y chicas:';
+
+            gridCartas.innerHTML = `
+                <article class="cierre-card">
+                    <div class="ideas-regalos" style="margin-bottom: 1.5rem;">
+                        <ul>
+                            <li>🎧 Audífonos o parlantes portátiles</li>
+                            <li>🎒 Mochilas, cangureras o bolsos deportivos</li>
+                            <li>🧴 Sets de cuidado personal o perfumes unisex</li>
+                            <li>🥤 Termos, botellas deportivas o tazas térmicas</li>
+                            <li>🧢 Gorras, billeteras o accesorios</li>
+                        </ul>
+                    </div>
+                    <a href="${wspJovenesUrl}" target="_blank" rel="noopener" class="btn-donar btn-francine">
+                        💬 Coordinar entrega por WhatsApp con Francine
+                    </a>
+                </article>
+            `;
             return;
         }
 

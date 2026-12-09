@@ -667,3 +667,52 @@ body {
         height: 52px;
     }
 }
+
+/* ==========================================================================
+   9. BLOQUE TEMPORAL DE IDEAS PARA 72 JÓVENES (+14 AÑOS)
+   ========================================================================== */
+.cierre-card {
+    grid-column: 1 / -1;
+    max-width: 720px;
+    margin: 0 auto;
+    background: #ffffff;
+    border-radius: 22px;
+    padding: 2.2rem 2rem;
+    text-align: center;
+    box-shadow: 0 16px 36px rgba(7, 19, 39, 0.12);
+    border: 2px solid var(--gold);
+}
+
+.ideas-regalos {
+    background-color: #f8fafc;
+    border-left: 4px solid var(--gold);
+    border-radius: 12px;
+    padding: 1.4rem 1.5rem;
+    text-align: left;
+    margin-bottom: 1.8rem;
+}
+
+.ideas-regalos ul {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 0.75rem;
+}
+
+.ideas-regalos li {
+    font-size: 1rem;
+    color: #1e293b;
+}
+
+.btn-francine {
+    background-color: #16a34a;
+    font-size: 1.1rem;
+    padding: 1rem 2rem;
+    width: 100%;
+    max-width: 440px;
+    box-shadow: 0 8px 20px rgba(22, 163, 74, 0.3);
+}
+
+.btn-francine:hover {
+    background-color: #15803d;
+}
